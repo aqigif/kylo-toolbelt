@@ -2,6 +2,46 @@
 
 Reusable Claude Code skills. Personal, not part of any team repo. MIT licensed.
 
+## Prerequisites
+
+macOS on Apple silicon. What each skill needs:
+
+| Tool | Version tested | Needed by | Install |
+|---|---|---|---|
+| [Claude Code](https://claude.com/claude-code) | latest | all | see its docs |
+| git | 2.40+ | all | Xcode Command Line Tools: `xcode-select --install` |
+| GitHub CLI `gh`, signed in | 2.100+ | `health-inspector`, `pr-diet`, `triple-take` | `brew install gh`, then `gh auth login` |
+| Node.js | 22 (needs built-in WebSocket) | `triple-take` | `brew install node@22`, or nodenv / nvm |
+| ffmpeg | 7+ | `triple-take` | `brew install ffmpeg` |
+| Java (JDK) | 17+ | `triple-take` (Maestro CLI) | `brew install openjdk@17` |
+| Maestro CLI | 2.12 | `triple-take` (iOS + Android flows) | `curl -Ls https://get.maestro.mobile.dev \| bash` |
+| maestro-runner | 1.1.27 | `triple-take` (web flows) | `curl -fsSL https://open.devicelab.dev/install/maestro-runner \| bash -s -- --version 1.1.27` |
+| Chromium or Chrome | any recent | `triple-take` (web flows, captions) | maestro-runner downloads one on its first web run |
+| Xcode + an iOS simulator | Xcode 26+, iPhone 17 or any iPhone | `triple-take` (iOS) | App Store, then add a simulator in Xcode → Settings → Components |
+| Android SDK: emulator, platform-tools (`adb`) + an AVD | emulator 36+ | `triple-take` (Android) | Android Studio → SDK Manager; create an AVD in Device Manager |
+
+Not needed: `say-it-plain` (text only).
+
+Optional:
+- **apksim** (Google's DroidSim, in the Android CLI): quick UI checks and memory
+  numbers without an emulator. Not used for recordings: Maestro does not run on
+  it. See `skills/triple-take/reference.md`.
+- **slimming-simulators / simslim**: makes iOS simulators use less memory when
+  you run several.
+
+Check what you have:
+
+```bash
+gh auth status && node --version && ffmpeg -version | head -1 && java -version
+maestro --version && ~/.maestro-runner/bin/maestro-runner --version
+xcrun simctl list devices available | grep -m3 iPhone
+~/Library/Android/sdk/emulator/emulator -list-avds
+```
+
+The app under test must be installed on the simulator and the emulator (a
+debug build with Metro running, or a release build), and the web app must be
+reachable (local dev server or a preview URL).
+
 ## Install
 
 ```bash
@@ -80,8 +120,3 @@ need a human nearby.
 Keep project rules in the project repo (for example `pr-precheck` and
 `maestro-flow` live in the app repo). This repo is for skills that follow
 you across projects.
-
-## triple-take requirements
-
-Node 22, ffmpeg, Google Chrome, Maestro CLI, maestro-runner 1.1.27, Xcode simulators, Android
-emulator. Run its scripts from inside the project repo.

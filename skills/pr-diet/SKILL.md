@@ -61,6 +61,12 @@ Links to recordings. What was not tested, and why.
 - **Stacked or dependent PRs:** one line saying what it sits on and what must
   ship first.
 - **UI text** stays in its original language with an English gloss in brackets.
+- **Checkboxes:** tick every box that is done. Move what is not done to a short
+  "Not done yet" list with what it waits on; never leave finished items open.
+- **How to test** is for a human tester: numbered steps (where to go, what to
+  do, what to check), not a list of commands you ran.
+- **Leave out** what only the author needs (private explainers, notes to self)
+  and text about questions already settled.
 
 Write in simple English: short sentences, common words, active voice, no
 idioms. Use `say-it-plain` for the full rules when it is installed.

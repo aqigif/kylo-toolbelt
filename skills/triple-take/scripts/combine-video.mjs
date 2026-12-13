@@ -50,6 +50,13 @@ function findChrome() {
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
   ];
   for (const p of fixed) if (existsSync(p)) return p;
+  // maestro-runner downloads its own Chromium for web flows
+  const mr = join(homedir(), '.maestro-runner/browsers');
+  if (existsSync(mr))
+    for (const d of readdirSync(mr).filter(d => d.startsWith('chromium-')).sort().reverse()) {
+      const p = join(mr, d, 'Chromium.app/Contents/MacOS/Chromium');
+      if (existsSync(p)) return p;
+    }
   const pw = join(homedir(), 'Library/Caches/ms-playwright');
   if (existsSync(pw))
     for (const d of readdirSync(pw).filter(d => d.startsWith('chromium-')).sort().reverse()) {
@@ -60,7 +67,7 @@ function findChrome() {
 }
 const CHROME = findChrome();
 if (!CHROME) {
-  console.error('combine-video: needs Google Chrome or Chromium to draw the captions');
+  console.error('combine-video: needs Chrome or Chromium to draw the captions (maestro-runner downloads one on its first web run)');
   process.exit(1);
 }
 
