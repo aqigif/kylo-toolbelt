@@ -29,11 +29,16 @@ release thread asking each author for a video.
 ## Stations
 
 ```
- intake ─► triage ─► [build] ─► checks ─► flows ─► record ─► evidence ─► human
-             │                                                           │
-             └─ risky: human approves the plan first           watches 3 videos,
-                                                                merges
+ intake ─► triage ─► [build] ─► draft PR ─► checks ─► flows ─► record ─► evidence
+             │                     ▲                                        │
+             │                     └──── fix and repeat until all pass ◄────┤
+             └─ risky: human approves the plan first                        ▼
+                                                     ready for review ─► human
 ```
+
+**A PR is draft until it is done.** An open (non-draft) PR means "ready to
+review". In build mode the PR is created as a draft at the first push and stays
+a draft while any check, case or checkbox is open.
 
 ### 1. Intake
 
@@ -73,6 +78,10 @@ personal device, merge, or post to Slack or GitHub.
 - Keep platform twins in sync (`.tsx` / `.native.tsx` / `.web.tsx`, duplicated
   constants). Follow changed lines into the code that reacts to them (AGENTS.md).
 - Commit in small steps.
+- First push: open the PR as a **draft** (`gh pr create --draft --base
+  <integration or develop>`), description by `pr-diet`, every unfinished item
+  as an unticked checkbox. Push after each loop below; keep the description
+  current.
 
 ### 4. Checks
 
@@ -213,7 +222,33 @@ node $TAKE/scripts/evidence-page.mjs <run>/before <run>/after \
 The evidence notes say plainly what was **not** covered: skipped platforms, cases
 without a flow, anything checked by eye only.
 
-### 9. Human
+### 9. Loop until done (build mode)
+
+After each evidence run, if anything is not green, fix it and go back to
+station 4 (checks), then re-run only the flows the fix affects, then the full
+set once at the end. Stop the loop and ask the user when:
+
+- the same case fails 3 times for the same reason,
+- the fix needs a decision (product, design, a risky area from triage),
+- a platform cannot run here (no device, no app build), or
+- the next step needs something outside the rules above (production, deploy,
+  sign-in changes).
+
+**Done** means all of these are true:
+
+- [ ] typecheck, lint, related tests and the repo's pre-submit review pass
+- [ ] `health-inspector` has no open blockers
+- [ ] every case passes on every platform it applies to, with recordings
+- [ ] CI is green on the PR
+- [ ] the evidence page is published and linked in the description
+- [ ] every checkbox in the PR description is ticked; nothing is "not done yet"
+
+Only then mark it ready: `gh pr ready <n>`. Do this yourself when the user
+asked to take the ticket end to end in this session; otherwise report that it
+is ready and ask. Never mark ready with a skipped platform or an unticked box.
+Say what is missing instead.
+
+### 10. Human
 
 The reviewer reads the notes, watches the videos and decides. The factory never
 merges. A failed or skipped run is reported as such, with its error, never

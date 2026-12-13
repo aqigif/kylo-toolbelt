@@ -61,8 +61,9 @@ Links to recordings. What was not tested, and why.
 - **Stacked or dependent PRs:** one line saying what it sits on and what must
   ship first.
 - **UI text** stays in its original language with an English gloss in brackets.
-- **Checkboxes:** tick every box that is done. Move what is not done to a short
-  "Not done yet" list with what it waits on; never leave finished items open.
+- **Checkboxes:** tick every box that is done; never leave finished items open.
+  An unticked box or a "Not done yet" item means the PR stays a **draft**. A
+  PR leaves draft only when every box is ticked and every test is done.
 - **How to test** is for a human tester: numbered steps (where to go, what to
   do, what to check), not a list of commands you ran.
 - **Leave out** what only the author needs (private explainers, notes to self)

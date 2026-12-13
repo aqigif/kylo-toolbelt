@@ -64,5 +64,7 @@ not invent its rules.
 ## Report
 
 End with: the evidence link, one line per case (pass / fail / skipped per
-platform), what was not covered, and in build mode the draft PR link. Say
+platform), what was not covered, and in build mode the PR link and its state:
+**ready** (every Done item in `reference.md` station 9 met) or **draft**, with
+the exact items still open. A PR is never marked ready with anything open. Say
 plainly when a platform was skipped or a run failed.

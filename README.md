@@ -85,7 +85,8 @@ need a human nearby.
  Evidence page + results table
          │
          ▼
- Draft PR, description by pr-diet → integration branch
+ Draft PR (pr-diet); fix and re-run until every case
+ passes and every box is ticked, then mark ready → integration branch
          │
          ▼
  Human: watch 3 videos, review the risky parts, merge
