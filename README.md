@@ -11,7 +11,7 @@ macOS on Apple silicon. What each skill needs:
 | [Claude Code](https://claude.com/claude-code) | latest | all | see its docs |
 | git | 2.40+ | all | Xcode Command Line Tools: `xcode-select --install` |
 | GitHub CLI `gh`, signed in | 2.100+ | `health-inspector`, `pr-diet`, `triple-take` | `brew install gh`, then `gh auth login` |
-| Node.js | 22 (needs built-in WebSocket) | `triple-take` | `brew install node@22`, or nodenv / nvm |
+| Node.js | 22 (needs built-in WebSocket) | `triple-take`, `mise-en-place` | `brew install node@22`, or nodenv / nvm |
 | ffmpeg | 7+ | `triple-take` | `brew install ffmpeg` |
 | Java (JDK) | 17+ | `triple-take` (Maestro CLI) | `brew install openjdk@17` |
 | Maestro CLI | 2.12 | `triple-take` (iOS + Android flows) | `curl -Ls https://get.maestro.mobile.dev \| bash` |
@@ -20,7 +20,15 @@ macOS on Apple silicon. What each skill needs:
 | Xcode + an iOS simulator | Xcode 26+, iPhone 17 or any iPhone | `triple-take` (iOS) | App Store, then add a simulator in Xcode → Settings → Components |
 | Android SDK: emulator, platform-tools (`adb`) + an AVD | emulator 36+ | `triple-take` (Android) | Android Studio → SDK Manager; create an AVD in Device Manager |
 
-Not needed: `say-it-plain` (text only).
+Not needed: `say-it-plain`, `copycat` and `health-inspector` beyond git and gh.
+
+Recommended:
+- **[ponytail](https://github.com/DietrichGebert/ponytail)** (MIT): restraint
+  for coding agents, no over-engineering. `copycat` assumes it is installed:
+  `/plugin marketplace add DietrichGebert/ponytail`, then
+  `/plugin install ponytail@ponytail`.
+- **Connectors for `mise-en-place`**, any you use: Slack, Atlassian (Jira),
+  Notion, Figma. Without one, paste the text or a screenshot instead.
 
 Optional:
 - **apksim** (Google's DroidSim, in the Android CLI): quick UI checks and memory
@@ -57,10 +65,12 @@ Run it again after adding a skill.
 
 | Skill | What it does |
 |---|---|
+| `mise-en-place` | Plan first: gathers requirements from chat, docs, tickets, issues, PRs and designs into a local HTML plan with tasks and test cases. |
+| `copycat` | Build like the repo: reuse house components, follow the design system and sibling screens, spend few tokens. Pairs with ponytail. |
 | `triple-take` | Trying out the software factory model: ticket or PR to screen recordings on iOS, Android and web, plus an evidence page. See `skills/triple-take/reference.md`. |
 | `health-inspector` | Code review on Google's standard: does the change improve code health? Blockers apart from nits. |
 | `pr-diet` | Lean PR descriptions: fewer words, every fact kept. |
-| `say-it-plain` | Simple English rules for PRs, chat posts and notes. |
+| `say-it-plain` | Simple, direct English for PRs, comments and chat, learned from real corrections. |
 
 ## How triple-take works
 
@@ -74,13 +84,17 @@ need a human nearby.
  Ticket (issue / chat)  or  PR / release to verify
         │
         ▼
+ ┌───────────────┐   chat, docs, tickets, issues, PRs, designs
+ │ mise-en-place  │── → local HTML plan: requirements, questions,
+ └───────┬───────┘     tasks, test cases (open questions block)
+        ▼
  ┌───────────────┐   risky? (backend functions, DB rules,
  │  Triage agent  │── payments, date logic) ──► human approves the plan
  └───────┬───────┘
          │ low-risk (or verify mode: skip to checks)
          ▼
- ┌───────────────┐   one git worktree per ticket,
- │ Builder agents │   several in parallel
+ ┌───────────────┐   one git worktree per ticket, several in
+ │ Builder agents │   parallel, with copycat + ponytail
  └───────┬───────┘
          ▼
  ┌────────────────────────────────────────────┐
