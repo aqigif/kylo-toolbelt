@@ -1,0 +1,14 @@
+{
+  "name": "health-inspector",
+  "version": "0.1.0",
+  "description": "Code review on Google's standard: does the change improve code health? Design first, blockers apart from nits, missing tests are blockers.",
+  "author": {
+    "name": "aqigif"
+  },
+  "homepage": "https://github.com/aqigif/kylo-toolbelt/tree/main/plugins/health-inspector",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "google"
+  ]
+}

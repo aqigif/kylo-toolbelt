@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Merge one run's iOS, Android and web videos into one captioned video per case.
 //
-//   node ~/.claude/skills/triple-take/scripts/combine-video.mjs <run-dir> [--keep-sprite]
+//   node ${CLAUDE_PLUGIN_ROOT}/skills/triple-take/scripts/combine-video.mjs <run-dir> [--keep-sprite]
 //
 // Layout (1528 x 1302):
 //   ┌──────────────────────── case title · Expect: ... · verdict ───────────────────────┐

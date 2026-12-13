@@ -1,0 +1,94 @@
+{
+  "name": "kylo-toolbelt",
+  "owner": {
+    "name": "aqigif"
+  },
+  "metadata": {
+    "description": "Claude Code skills for planning, building, testing on iOS, Android and web, reviewing and writing.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "mise-en-place",
+      "source": "./plugins/mise-en-place",
+      "description": "Plan before building: gather requirements from chat, docs, tickets, issues, PRs and designs into a local HTML plan with tasks and test cases.",
+      "category": "productivity",
+      "keywords": [
+        "planning",
+        "requirements",
+        "breakdown"
+      ],
+      "author": {
+        "name": "aqigif"
+      }
+    },
+    {
+      "name": "copycat",
+      "source": "./plugins/copycat",
+      "description": "Build like the repo already builds: reuse house components, follow the design system and sibling screens, and keep token use low. Pairs with ponytail.",
+      "category": "development",
+      "keywords": [
+        "design-system",
+        "reuse",
+        "tokens"
+      ],
+      "author": {
+        "name": "aqigif"
+      }
+    },
+    {
+      "name": "triple-take",
+      "source": "./plugins/triple-take",
+      "description": "Software factory experiment: run a PR or ticket's test cases on iOS, Android and web at once, screen-record each, and get one captioned side-by-side video plus an evidence page.",
+      "category": "testing",
+      "keywords": [
+        "maestro",
+        "e2e",
+        "screen-recording",
+        "react-native"
+      ],
+      "author": {
+        "name": "aqigif"
+      }
+    },
+    {
+      "name": "health-inspector",
+      "source": "./plugins/health-inspector",
+      "description": "Code review on Google's standard: does the change improve code health? Design first, blockers apart from nits, missing tests are blockers.",
+      "category": "development",
+      "keywords": [
+        "code-review",
+        "google"
+      ],
+      "author": {
+        "name": "aqigif"
+      }
+    },
+    {
+      "name": "pr-diet",
+      "source": "./plugins/pr-diet",
+      "description": "Lean PR descriptions: fewer words, tables for comparisons, every fact kept.",
+      "category": "productivity",
+      "keywords": [
+        "pull-request",
+        "writing"
+      ],
+      "author": {
+        "name": "aqigif"
+      }
+    },
+    {
+      "name": "say-it-plain",
+      "source": "./plugins/say-it-plain",
+      "description": "Simple, direct English for PRs, comments and chat, for readers whose first language is not English.",
+      "category": "productivity",
+      "keywords": [
+        "writing",
+        "plain-english"
+      ],
+      "author": {
+        "name": "aqigif"
+      }
+    }
+  ]
+}

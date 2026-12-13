@@ -13,7 +13,7 @@ Read `reference.md` in this folder and follow it. It holds the stations
 The scripts are in `scripts/` here; run them from inside the project repo:
 
 ```bash
-TAKE=~/.claude/skills/triple-take
+TAKE=${CLAUDE_PLUGIN_ROOT}/skills/triple-take
 node $TAKE/scripts/record-evidence.mjs <flows> --out <run>/after --label after
 node $TAKE/scripts/evidence-page.mjs <run>/after --title "..." --notes <run>/notes.md
 ```

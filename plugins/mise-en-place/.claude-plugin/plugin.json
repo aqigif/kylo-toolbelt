@@ -1,0 +1,15 @@
+{
+  "name": "mise-en-place",
+  "version": "0.1.0",
+  "description": "Plan before building: gather requirements from chat, docs, tickets, issues, PRs and designs into a local HTML plan with tasks and test cases.",
+  "author": {
+    "name": "aqigif"
+  },
+  "homepage": "https://github.com/aqigif/kylo-toolbelt/tree/main/plugins/mise-en-place",
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "requirements",
+    "breakdown"
+  ]
+}

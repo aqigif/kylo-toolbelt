@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Record the Chrome that maestro-runner drives, over the DevTools protocol.
 //
-//   node ~/.claude/skills/triple-take/scripts/web-screencast.mjs --profile DIR --out FILE.mp4
+//   node ${CLAUDE_PLUGIN_ROOT}/skills/triple-take/scripts/web-screencast.mjs --profile DIR --out FILE.mp4
 //
 // maestro-runner has no video on web (`startRecording is not supported on web
 // platform`). Run it with `--user-data-dir DIR` and Chrome writes its debug port

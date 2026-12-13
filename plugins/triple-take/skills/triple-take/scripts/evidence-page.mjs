@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turn one or more record-evidence.mjs runs into a review page.
 //
-//   node ~/.claude/skills/triple-take/scripts/evidence-page.mjs <run-dir> [<run-dir>...] [options]
+//   node ${CLAUDE_PLUGIN_ROOT}/skills/triple-take/scripts/evidence-page.mjs <run-dir> [<run-dir>...] [options]
 //
 //   --title TEXT     page heading (default: "Test evidence")
 //   --pr N           PR number, linked from the page

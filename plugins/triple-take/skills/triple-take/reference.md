@@ -14,7 +14,7 @@ team repo. It is written for a React Native app that ships iOS, Android and
 web from one codebase; the recorder works in any repo with a `.maestro/` folder. `SKILL.md` is the entry point;
 this file holds the stations.
 
-`$TAKE` below means this skill's folder: `~/.claude/skills/triple-take`.
+`$TAKE` below means this skill's folder: `${CLAUDE_PLUGIN_ROOT}/skills/triple-take`.
 
 ## Modes
 

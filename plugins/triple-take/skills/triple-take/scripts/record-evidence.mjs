@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Run Maestro flows on iOS, Android and web, and screen-record each run.
 //
-//   node ~/.claude/skills/triple-take/scripts/record-evidence.mjs <flow> [<flow>...] [options]
+//   node ${CLAUDE_PLUGIN_ROOT}/skills/triple-take/scripts/record-evidence.mjs <flow> [<flow>...] [options]
 //
 //   <flow>            a flow file, or a substring of a path under .maestro/flows/.
 //                     `<name>.yaml` runs on iOS + Android, `.ios.yaml` / `.android.yaml`

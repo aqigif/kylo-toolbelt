@@ -33,7 +33,7 @@ Recommended:
 Optional:
 - **apksim** (Google's DroidSim, in the Android CLI): quick UI checks and memory
   numbers without an emulator. Not used for recordings: Maestro does not run on
-  it. See `skills/triple-take/reference.md`.
+  it. See `plugins/triple-take/skills/triple-take/reference.md`.
 - **slimming-simulators / simslim**: makes iOS simulators use less memory when
   you run several.
 
@@ -52,14 +52,22 @@ reachable (local dev server or a preview URL).
 
 ## Install
 
-```bash
-git clone https://github.com/aqigif/kylo-toolbelt ~/kylo-toolbelt
-~/kylo-toolbelt/install.sh
+In Claude Code, add the marketplace once:
+
+```
+/plugin marketplace add aqigif/kylo-toolbelt
 ```
 
-`install.sh` links each folder in `skills/` into `~/.claude/skills/`, so the
-skills load in every project. Edits here take effect at once (they are links).
-Run it again after adding a skill.
+Then pick the skills you want: run `/plugin`, open **Discover**, and install
+any of them. Or install one directly:
+
+```
+/plugin install say-it-plain@kylo-toolbelt
+```
+
+Each skill is its own plugin, so you only get what you choose. Get updates
+with `/plugin marketplace update kylo-toolbelt`. Remove one with
+`/plugin uninstall <name>@kylo-toolbelt`.
 
 ## Skills
 
@@ -67,7 +75,7 @@ Run it again after adding a skill.
 |---|---|
 | `mise-en-place` | Plan first: gathers requirements from chat, docs, tickets, issues, PRs and designs into a local HTML plan with tasks and test cases. |
 | `copycat` | Build like the repo: reuse house components, follow the design system and sibling screens, spend few tokens. Pairs with ponytail. |
-| `triple-take` | Trying out the software factory model: ticket or PR to screen recordings on iOS, Android and web, plus an evidence page. See `skills/triple-take/reference.md`. |
+| `triple-take` | Trying out the software factory model: ticket or PR to screen recordings on iOS, Android and web, plus an evidence page. See `plugins/triple-take/skills/triple-take/reference.md`. |
 | `health-inspector` | Code review on Google's standard: does the change improve code health? Blockers apart from nits. |
 | `pr-diet` | Lean PR descriptions: fewer words, every fact kept. |
 | `say-it-plain` | Simple, direct English for PRs, comments and chat, learned from real corrections. |
@@ -126,11 +134,18 @@ need a human nearby.
 
 ## Add a skill
 
-1. `skills/<name>/SKILL.md` with `name` and `description` front matter. The
-   description decides when Claude uses it: say what it does and when.
-2. Put scripts and long references beside it; link them from `SKILL.md`.
-3. `./install.sh`, then commit.
+1. `plugins/<name>/skills/<name>/SKILL.md` with `name` and `description`
+   front matter. The description decides when Claude uses it: say what it
+   does and when.
+2. `plugins/<name>/.claude-plugin/plugin.json` with name, version and
+   description; add the plugin to `.claude-plugin/marketplace.json`.
+3. Put scripts beside `SKILL.md` and call them as
+   `${CLAUDE_PLUGIN_ROOT}/skills/<name>/scripts/...`.
+4. Check with `claude plugin validate .` and `claude plugin validate
+   plugins/<name>`, then commit and bump the version.
 
-Keep project rules in the project repo (for example `pr-precheck` and
-`maestro-flow` live in the app repo). This repo is for skills that follow
+To work on a skill locally, add your clone as a marketplace:
+`/plugin marketplace add ~/Documents/kylo-toolbelt`.
+
+Keep project rules in the project repo. This repo is for skills that follow
 you across projects.

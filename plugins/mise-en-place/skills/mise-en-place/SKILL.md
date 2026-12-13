@@ -62,7 +62,7 @@ message from the decision owner usually wins; say so.
 ## 4. Render and open
 
 ```bash
-P=~/.claude/skills/mise-en-place
+P=${CLAUDE_PLUGIN_ROOT}/skills/mise-en-place
 node $P/scripts/render-plan.mjs <plan.json>     # writes index.html beside it
 open <dir>/index.html
 ```

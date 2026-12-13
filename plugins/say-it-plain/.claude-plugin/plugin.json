@@ -1,0 +1,14 @@
+{
+  "name": "say-it-plain",
+  "version": "0.1.0",
+  "description": "Simple, direct English for PRs, comments and chat, for readers whose first language is not English.",
+  "author": {
+    "name": "aqigif"
+  },
+  "homepage": "https://github.com/aqigif/kylo-toolbelt/tree/main/plugins/say-it-plain",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "plain-english"
+  ]
+}

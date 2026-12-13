@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Render a mise-en-place plan.json into index.html beside it.
 //
-//   node ~/.claude/skills/mise-en-place/scripts/render-plan.mjs <plan.json>
+//   node ${CLAUDE_PLUGIN_ROOT}/skills/mise-en-place/scripts/render-plan.mjs <plan.json>
 //
 // Claude writes the small JSON; this script draws the page, so no tokens are
 // spent writing HTML. The page is local: open it with `open index.html`.

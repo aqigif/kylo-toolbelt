@@ -1,0 +1,14 @@
+{
+  "name": "pr-diet",
+  "version": "0.1.0",
+  "description": "Lean PR descriptions: fewer words, tables for comparisons, every fact kept.",
+  "author": {
+    "name": "aqigif"
+  },
+  "homepage": "https://github.com/aqigif/kylo-toolbelt/tree/main/plugins/pr-diet",
+  "license": "MIT",
+  "keywords": [
+    "pull-request",
+    "writing"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "copycat",
+  "version": "0.1.0",
+  "description": "Build like the repo already builds: reuse house components, follow the design system and sibling screens, and keep token use low. Pairs with ponytail.",
+  "author": {
+    "name": "aqigif"
+  },
+  "homepage": "https://github.com/aqigif/kylo-toolbelt/tree/main/plugins/copycat",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "reuse",
+    "tokens"
+  ]
+}
