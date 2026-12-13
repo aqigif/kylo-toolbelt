@@ -35,7 +35,7 @@ plugin skills. Check the list at the start of each run; new skills join here.
 | Station | Skills |
 |---|---|
 | 1 Intake, 2 Triage | `mise-en-place`: the plan (requirements, questions, tasks, cases). Do not build while it has open questions. |
-| 3 Build | `copycat` (house components, design system, token budget) and `ponytail` (restraint) |
+| 3 Build | `copycat` (house components, design system, token budget) and [ponytail](https://github.com/DietrichGebert/ponytail) (restraint) |
 | 4 Checks | `pr-precheck` (required where the repo has it), `code-review`, `security-review` when auth, rules or payments change, `simplify` before the PR |
 | 4 Review | `health-inspector`: run after `pr-precheck`, put findings in the notes |
 | 5 Flows | `maestro-flow` |
@@ -51,7 +51,7 @@ not invent its rules.
 - Run folder: a new directory in this session's scratchpad, e.g.
   `<scratchpad>/triple-take/<pr-or-issue>/`. Recordings never go in the repo.
 - Build: use a worktree under `.claude/worktrees/`, never the main checkout.
-- Devices: commands are in the user's CLAUDE.md (simctl, idb, adb). Check which
+- Devices: commands are in the user's CLAUDE.md (simctl, [idb](https://fbidb.io), adb). Check which
   simulators and emulators are booted and which app ids are installed before
   choosing `--env` / `--set APP_ID`. Do not erase devices or sign anyone out
   to make a run work.

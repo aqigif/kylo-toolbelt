@@ -22,7 +22,7 @@ perfect.
    changed behaviour are a blocker, not a nit.
 5. **No perfectionism.** Better is the bar. Perfect is not.
 
-## The standard (from Google's code review guide)
+## The standard (from [Google's code review guide](https://google.github.io/eng-practices/review/))
 
 - **Approve once the change clearly improves the overall code health**, even if
   it is not perfect. There is no perfect code, only better code.

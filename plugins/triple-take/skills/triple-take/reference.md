@@ -228,6 +228,10 @@ re-labelled as a pass.
 | `$TAKE/scripts/combine-video.mjs` | one captioned side-by-side video per case (runs after record-evidence) |
 | `$TAKE/scripts/evidence-page.mjs` | manifest(s) to `index.html` + `pr-comment.md` |
 
-Requirements: Node 22, ffmpeg, Google Chrome (draws the captions), Maestro CLI (`~/.maestro/bin`), maestro-runner
-1.1.27 (`~/.maestro-runner/bin`, see `.maestro/README.md`), Xcode simulators,
-Android SDK emulator.
+Requirements: [Node 22](https://nodejs.org), [ffmpeg](https://ffmpeg.org),
+[Maestro CLI](https://github.com/mobile-dev-inc/maestro) (`~/.maestro/bin`, needs
+[Java 17](https://formulae.brew.sh/formula/openjdk@17)),
+[maestro-runner](https://open.devicelab.dev) 1.1.27 (`~/.maestro-runner/bin`; its
+Chromium also draws the captions), [Xcode](https://developer.apple.com/xcode/)
+simulators, [Android SDK](https://developer.android.com/studio) emulator. Full
+list: [PREREQUISITES.md](https://github.com/aqigif/kylo-toolbelt/blob/main/PREREQUISITES.md).

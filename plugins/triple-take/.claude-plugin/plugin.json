@@ -1,6 +1,6 @@
 {
   "name": "triple-take",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Software factory experiment: run a PR or ticket's test cases on iOS, Android and web at once, screen-record each, and get one captioned side-by-side video plus an evidence page.",
   "author": {
     "name": "aqigif"
