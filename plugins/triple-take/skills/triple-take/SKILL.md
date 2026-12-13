@@ -39,7 +39,7 @@ plugin skills. Check the list at the start of each run; new skills join here.
 | 4 Checks | `pr-precheck` (required where the repo has it), `code-review`, `security-review` when auth, rules or payments change, `simplify` before the PR |
 | 4 Review | `health-inspector`: run after `pr-precheck`, put findings in the notes |
 | 5 Flows | `maestro-flow` |
-| 6 Devices | `controlling-mobile-devices`, `slimming-simulators` (boot and slim iOS simulators), `run` |
+| 6 Devices | `controlling-mobile-devices`, `slimming-simulators` ([simslim](https://github.com/mobai-app/simslim): boot and slim iOS simulators), [avdslim](https://github.com/kdbhalala/avdslim) for lighter Android emulators, `run` |
 | 8 Evidence | `say-it-plain` on `notes.md`, `pr-comment.md`; `pr-diet` for the PR text |
 | any | `dataviz` if the evidence includes charts (e.g. memory numbers) |
 

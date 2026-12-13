@@ -141,7 +141,7 @@ Check what is installed before recording; the recorder skips a platform whose
 app is missing and says so.
 
 **Emulator or apksim?** Evidence (flows, videos) always runs on the Android
-emulator. apksim (Google's DroidSim, `android apksim`) is only for quick UI
+emulator. apksim (Google's DroidSim, `android apksim`, part of the [Android CLI](https://developer.android.com/tools/agents/android-cli)) is only for quick UI
 checks while building: it starts in about 1 s and uses about 1 to 1.4 GB
 instead of 3.3+ GB. It has no Play services, camera, system UI or screen
 recorder. Maestro does not run on it (tested 2026-12-14, apksim 1.1.17205650,

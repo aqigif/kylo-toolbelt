@@ -53,6 +53,11 @@ rg -n "<SimilarThing" -g '*.tsx' | head      # who already renders it, and how
   the designer. Do not invent a new token silently.
 - **No new dependency** for something a component, the platform or a few lines
   can do.
+- **No tool marker comments.** Never write `ponytail:`, `shortcut:`, `copycat:`,
+  `AI:` or similar tags in project code. This overrides ponytail's rule to tag
+  shortcuts. If a shortcut has a real limit, write a normal comment in the
+  repo's own style only where a reader needs it, and list the limit in the PR
+  description under "Not done yet" or "Risk".
 
 ## Token budget
 

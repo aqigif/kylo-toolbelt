@@ -1,6 +1,6 @@
 {
   "name": "copycat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build like the repo already builds: reuse house components, follow the design system and sibling screens, and keep token use low. Pairs with ponytail.",
   "author": {
     "name": "aqigif"
