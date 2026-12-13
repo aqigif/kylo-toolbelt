@@ -52,6 +52,14 @@ and chat messages. The most common one was "make it shorter, to the point".
 - Material meant only for the author (private explainers, notes to self).
 - Text about questions that are already settled. Replace it with the decision.
 
+**Show, don't tell**
+- When explaining, planning or comparing, lead with a visual and keep the text
+  short: a table, a before / after pair, a flow of boxes and arrows (ASCII in
+  chat, SVG or Mermaid on a page), an annotated screenshot.
+- A reader in their second language decodes a picture faster than a
+  paragraph. Text explains only what the visual cannot.
+- One visual per idea. Label it with the same words the text uses.
+
 **Lists and checkboxes**
 - Lists over paragraphs. Same word for the same thing every time.
 - Checkboxes: tick everything that is done. What is not done goes in a short

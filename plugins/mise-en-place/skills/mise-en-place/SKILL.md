@@ -77,6 +77,22 @@ Be direct and give a recommendation; the user decides.
 - `outOfScope`: what this task will not do, so nobody assumes it.
 - `gaps`: everything still open (see below).
 
+## Show, don't tell
+
+The plan is read by people in a hurry, often in their second language. Prefer
+a picture or a table to a paragraph:
+
+- `flow`: the user flow as boxes and arrows. Mark each step `new`, `changed`
+  or `same`, and put the gap id on the step it affects (`gap: "G1"`). One look
+  shows where the unknowns are.
+- `designs[].pins`: numbered pins on screenshots (`x`, `y` in % of the image,
+  `label` = a requirement or gap id), so "which part of the screen" needs no
+  words.
+- Gaps: options side by side, the suggested one first.
+- Before / after as a 2-column table, not as prose.
+
+Text only explains what a picture cannot. Keep each text cell to one sentence.
+
 ## Gaps: the list to take to the product team
 
 Every unknown, conflict, assumption and push back is one gap:
@@ -151,7 +167,13 @@ not blocking), your top push backs, and the plan path. Then:
       "ask": "design", "blocks": ["T2", "C2"], "status": "open" }
   ],
   "rounds": [{ "date": "2026-12-14", "note": "Round 1: thread, issue, 2 screenshots. 5 gaps." }],
-  "designs": [{ "image": "design/frame-1.png", "note": "360 px wide, one card" }],
+  "flow": [
+    { "id": "open", "label": "Open profile", "next": ["card"], "kind": "same" },
+    { "id": "card", "label": "Card sized by width rule", "next": ["swipe"], "kind": "changed" },
+    { "id": "swipe", "label": "Swipe the carousel", "kind": "changed", "gap": "G1" }
+  ],
+  "designs": [{ "image": "design/frame-1.png", "note": "360 px wide, one card",
+    "pins": [{ "x": 40, "y": 62, "label": "R1" }, { "x": 70, "y": 80, "label": "G1" }] }],
   "tasks": [
     { "id": "T1", "title": "...", "size": "S", "risk": "low", "deps": [], "files": ["src/..."], "reuse": ["Card"] }
   ],

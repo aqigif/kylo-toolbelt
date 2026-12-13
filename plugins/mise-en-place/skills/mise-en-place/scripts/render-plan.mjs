@@ -52,6 +52,43 @@ const table = (head, rows) =>
         .join('')}</tbody></table></div>`
     : '<p class="none">None.</p>';
 
+// ---- visuals -------------------------------------------------------------
+// flow: [{id, label, next:[ids], gap:"G1", kind:"new"|"changed"|"same"}]
+// Laid out in columns by depth; boxes with a gap get a red badge.
+function flowSvg(steps) {
+  if (!steps.length) return '';
+  const byId = Object.fromEntries(steps.map(s => [s.id, s]));
+  const depth = {};
+  const visit = (id, d) => { if (!byId[id] || (depth[id] ?? -1) >= d || d > 40) return; depth[id] = d; list(byId[id].next).forEach(n => visit(n, d + 1)); };
+  const roots = steps.filter(s => !steps.some(o => list(o.next).includes(s.id)));
+  (roots.length ? roots : [steps[0]]).forEach(r => visit(r.id, 0));
+  steps.forEach(s => depth[s.id] ??= 0);
+  const cols = {};
+  steps.forEach(s => (cols[depth[s.id]] ||= []).push(s));
+  const W = 170, H = 64, GX = 56, GY = 26, PAD = 16;
+  const pos = {};
+  Object.entries(cols).forEach(([c, ss]) => ss.forEach((s, r) => (pos[s.id] = { x: PAD + c * (W + GX), y: PAD + 14 + r * (H + GY) })));
+  const maxC = Math.max(...Object.keys(cols).map(Number)), maxR = Math.max(...Object.values(cols).map(a => a.length));
+  const w = PAD * 2 + (maxC + 1) * W + maxC * GX, h = PAD * 2 + 14 + maxR * H + (maxR - 1) * GY;
+  const wrap = t => { const words = String(t).split(' '), lines = ['']; for (const x of words) { if ((lines.at(-1) + ' ' + x).trim().length > 22 && lines.at(-1)) lines.push(x); else lines[lines.length - 1] = (lines.at(-1) + ' ' + x).trim(); } return lines.slice(0, 3); };
+  const edges = steps.flatMap(s => list(s.next).filter(n => pos[n]).map(n => {
+    const a = pos[s.id], b = pos[n], x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 6, y2 = b.y + H / 2, mx = (x1 + x2) / 2;
+    return `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" class="edge" marker-end="url(#arr)"/>`;
+  })).join('');
+  const nodes = steps.map(s => {
+    const { x, y } = pos[s.id], lines = wrap(s.label), cls = s.gap ? 'node gap' : `node ${esc(s.kind || 'same')}`;
+    return `<g><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10" class="${cls}"/>` +
+      lines.map((l, i) => `<text x="${x + W / 2}" y="${y + H / 2 + (i - (lines.length - 1) / 2) * 17 + 5}" text-anchor="middle">${esc(l)}</text>`).join('') +
+      (s.gap ? `<g><circle cx="${x + W - 4}" cy="${y + 4}" r="15" class="badge"/><text x="${x + W - 4}" y="${y + 9}" text-anchor="middle" class="badgetext">${esc(s.gap)}</text></g>` : '') + '</g>';
+  }).join('');
+  return `<div class="scroll"><svg class="flow" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="User flow">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>${edges}${nodes}</svg></div>
+<p class="legend"><span class="sw new"></span>new <span class="sw changed"></span>changed <span class="sw same"></span>as today <span class="sw gap"></span>has an open gap</p>`;
+}
+// pins on a design image: [{x, y, label}] with x and y in % of the image
+const pinned = d => `<div class="pinwrap"><img src="${esc(d.image)}" alt="">${list(d.pins)
+  .map(p => `<span class="pin ${/^G/.test(p.label) ? 'g' : ''}" style="left:${+p.x}%;top:${+p.y}%">${esc(p.label)}</span>`).join('')}</div>`;
+
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -81,6 +118,13 @@ figure img{width:100%;display:block}figcaption{padding:8px 12px;font-size:14px;c
 .none{color:var(--mute)}ul{padding-left:20px}a{color:inherit}
 .blocked,.ready{border-left:4px solid var(--bad);padding:8px 14px;background:var(--card);border-radius:8px}.ready{border-color:var(--ok)}
 .kind{font-size:13px;font-weight:600}.kind.conflict{color:var(--bad)}.kind.pushback{color:var(--warn)}
+.flow text{font-size:14px;fill:var(--ink)}.flow .edge{fill:none;stroke:var(--mute);stroke-width:1.5}.flow .arrowhead{fill:var(--mute)}
+.node{fill:var(--card);stroke:var(--line);stroke-width:1.5}.node.new{stroke:var(--ok);stroke-width:2.5}.node.changed{stroke:var(--warn);stroke-width:2.5}.node.gap{stroke:var(--bad);stroke-width:2.5;stroke-dasharray:6 4}
+.badge{fill:var(--bad)}.flow .badgetext{fill:#fff;font-size:12px;font-weight:700}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sw{display:inline-block;width:14px;height:10px;border-radius:3px;border:2px solid var(--line);margin-right:-8px}
+.sw.new{border-color:var(--ok)}.sw.changed{border-color:var(--warn)}.sw.gap{border-color:var(--bad);border-style:dashed}
+.pinwrap{position:relative}.pinwrap img{width:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);background:var(--ok);color:#fff;font:700 12px/1 -apple-system,sans-serif;padding:5px 7px;border-radius:999px;box-shadow:0 0 0 3px rgba(0,0,0,.35)}.pin.g{background:var(--bad)}
 .msgs{display:grid;gap:14px}.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .msghead{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
 .msghead button{margin-left:auto;font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
@@ -100,6 +144,12 @@ ${p.goal ? `<p class="goal">${esc(p.goal)}</p>` : ''}
 </div>
 ${blocking.length ? '<p class="blocked">Not ready to cook: blocking gaps are open. Take the list below to the people named.</p>' : '<p class="ready">Ready to cook: no blocking gaps open.</p>'}
 
+${list(p.flow).length ? `<h2>User flow</h2>${flowSvg(list(p.flow))}` : ''}
+
+${list(p.designs).length ? `<h2>Designs</h2><div class="designs">${list(p.designs)
+  .map(d => `<figure>${existsSync(join(dir, d.image || '')) ? pinned(d) : `<p class="none" style="padding:12px">missing: ${esc(d.image)}</p>`}<figcaption>${esc(d.note || '')}</figcaption></figure>`)
+  .join('')}</div>` : ''}
+
 <h2>Gap list</h2>
 ${table(['', 'Kind', 'Gap', 'Why it matters', 'Options', 'Ask', 'Blocks'],
   open.map(g => [esc(g.id), `<span class="kind ${esc(g.kind)}">${esc(KIND[g.kind] || g.kind || '')}</span>`, esc(g.text), esc(g.why || ''),
@@ -113,10 +163,6 @@ ${gaps.length - openQ ? `<h2>Answered</h2>${table(['', 'Gap', 'Answer', 'By'], g
 <h2>Requirements</h2>
 ${table(['', 'Requirement', 'Status', 'Platforms', 'Source'],
   req.map(r => [esc(r.id), esc(r.text), `<span class="st ${esc(r.status)}">${esc(r.status)}</span>`, chips(r.platforms), link(r.source)]))}
-
-${list(p.designs).length ? `<h2>Designs</h2><div class="designs">${list(p.designs)
-  .map(d => `<figure>${existsSync(join(dir, d.image || '')) ? `<img src="${esc(d.image)}" alt="">` : `<p class="none" style="padding:12px">missing: ${esc(d.image)}</p>`}<figcaption>${esc(d.note || '')}</figcaption></figure>`)
-  .join('')}</div>` : ''}
 
 <h2>Tasks</h2>
 ${table(['', 'Task', 'Size', 'Risk', 'After', 'Files', 'Reuse'],
