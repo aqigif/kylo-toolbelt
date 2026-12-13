@@ -17,9 +17,28 @@ const p = JSON.parse(readFileSync(file, 'utf8'));
 const dir = dirname(file);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const list = a => (Array.isArray(a) ? a : []);
-const req = list(p.requirements), qs = list(p.questions), tasks = list(p.tasks), cases = list(p.cases);
+const req = list(p.requirements), tasks = list(p.tasks), cases = list(p.cases);
+// gaps (older plans used "questions": treat each as an open question gap)
+const gaps = list(p.gaps).length ? list(p.gaps) : list(p.questions).map(q => ({ ...q, kind: 'question', status: 'open' }));
 const count = s => req.filter(r => r.status === s).length;
-const openQ = qs.length + count('question');
+const open = gaps.filter(g => g.status !== 'answered');
+const blocking = open.filter(g => list(g.blocks).length);
+const openQ = open.length;
+const KIND = { question: 'Question', conflict: 'Conflict', assumption: 'Assumption', pushback: 'Push back' };
+// one copy-ready message per person or team to ask, in plain English
+const byAsk = {};
+for (const g of open) (byAsk[g.ask || 'someone'] ||= []).push(g);
+const message = (who, gs) => [
+  `Hi ${who}, I am planning "${p.title || 'this task'}". Can you help me with ${gs.length === 1 ? 'one question' : gs.length + ' questions'}?`,
+  '',
+  ...gs.flatMap((g, i) => [
+    `${i + 1}. ${g.text}`,
+    ...(list(g.options).length ? [`   Options: ${list(g.options).map((o, i) => i ? o : o + ' (I suggest this)').join(' / ')}`] : []),
+    ...(g.why ? [`   Why it matters: ${g.why}`] : []),
+  ]),
+  '',
+  blocking.some(g => gs.includes(g)) ? 'Some of these block the work, so an answer soon helps a lot. Thanks!' : 'Thanks!',
+].join('\n');
 const PL = { ios: 'iOS', android: 'Android', web: 'Web' };
 const chips = a => list(a).map(x => `<span class="chip">${esc(PL[x] || x)}</span>`).join('');
 const link = s => {
@@ -60,7 +79,12 @@ code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 figure img{width:100%;display:block}figcaption{padding:8px 12px;font-size:14px;color:var(--mute)}
 .none{color:var(--mute)}ul{padding-left:20px}a{color:inherit}
-.blocked{border-left:4px solid var(--bad);padding:8px 14px;background:var(--card);border-radius:8px}
+.blocked,.ready{border-left:4px solid var(--bad);padding:8px 14px;background:var(--card);border-radius:8px}.ready{border-color:var(--ok)}
+.kind{font-size:13px;font-weight:600}.kind.conflict{color:var(--bad)}.kind.pushback{color:var(--warn)}
+.msgs{display:grid;gap:14px}.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.msghead{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.msghead button{margin-left:auto;font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+pre{margin:0;padding:12px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace}
 </style></head><body><main>
 <h1>${esc(p.title || 'Plan')}</h1>
 ${p.goal ? `<p class="goal">${esc(p.goal)}</p>` : ''}
@@ -68,14 +92,23 @@ ${p.goal ? `<p class="goal">${esc(p.goal)}</p>` : ''}
   <div class="kpi"><b>${req.length}</b><span>requirements</span></div>
   <div class="kpi ok"><b>${count('confirmed')}</b><span>confirmed</span></div>
   <div class="kpi"><b>${count('assumed')}</b><span>assumed</span></div>
-  <div class="kpi ${openQ ? 'bad' : 'ok'}"><b>${openQ}</b><span>open questions</span></div>
+  <div class="kpi ${blocking.length ? 'bad' : 'ok'}"><b>${blocking.length}</b><span>blocking gaps</span></div>
+  <div class="kpi"><b>${openQ - blocking.length}</b><span>other open gaps</span></div>
+  <div class="kpi ok"><b>${gaps.length - openQ}</b><span>answered</span></div>
   <div class="kpi"><b>${tasks.length}</b><span>tasks</span></div>
   <div class="kpi"><b>${cases.length}</b><span>test cases</span></div>
 </div>
-${openQ ? '<p class="blocked">Open questions block building. Answer them first.</p>' : ''}
+${blocking.length ? '<p class="blocked">Not ready to cook: blocking gaps are open. Take the list below to the people named.</p>' : '<p class="ready">Ready to cook: no blocking gaps open.</p>'}
 
-<h2>Open questions</h2>
-${table(['', 'Question', 'Ask'], qs.map(q => [esc(q.id), esc(q.text), esc(q.ask || '')]))}
+<h2>Gap list</h2>
+${table(['', 'Kind', 'Gap', 'Why it matters', 'Options', 'Ask', 'Blocks'],
+  open.map(g => [esc(g.id), `<span class="kind ${esc(g.kind)}">${esc(KIND[g.kind] || g.kind || '')}</span>`, esc(g.text), esc(g.why || ''),
+    list(g.options).map((o, i) => `${i ? '' : '<b>'}${esc(o)}${i ? '' : '</b>'}`).join('<br>'), esc(g.ask || ''), esc(list(g.blocks).join(', '))]))}
+
+${Object.keys(byAsk).length ? `<h2>Messages to send</h2><div class="msgs">${Object.entries(byAsk).map(([who, gs], i) =>
+  `<div class="msg"><div class="msghead"><b>To ${esc(who)}</b> · ${gs.length} gap${gs.length > 1 ? 's' : ''}<button onclick="navigator.clipboard.writeText(document.getElementById('m${i}').innerText);this.textContent='Copied'">Copy</button></div><pre id="m${i}">${esc(message(who, gs))}</pre></div>`).join('')}</div>` : ''}
+
+${gaps.length - openQ ? `<h2>Answered</h2>${table(['', 'Gap', 'Answer', 'By'], gaps.filter(g => g.status === 'answered').map(g => [esc(g.id), esc(g.text), esc(g.answer || ''), esc(g.answeredBy || '')]))}` : ''}
 
 <h2>Requirements</h2>
 ${table(['', 'Requirement', 'Status', 'Platforms', 'Source'],
@@ -96,10 +129,12 @@ ${table(['', 'Case', 'Expect', 'Platforms'], cases.map(c => [esc(c.id), esc(c.ti
 <h2>Out of scope</h2>
 ${list(p.outOfScope).length ? `<ul>${list(p.outOfScope).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="none">None listed.</p>'}
 
+${list(p.rounds).length ? `<h2>Rounds</h2>${table(['Date', 'What came in, what changed'], list(p.rounds).map(r => [esc(r.date), esc(r.note)]))}` : ''}
+
 <h2>Sources</h2>
 <ul>${list(p.sources).map(s => `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.label)}</a>` : esc(s.label)}</li>`).join('')}</ul>
 <p class="none">Rendered ${esc(new Date().toISOString().slice(0, 16).replace('T', ' '))} UTC from plan.json</p>
 </main></body></html>
 `;
 writeFileSync(join(dir, 'index.html'), html);
-console.log(`plan: ${join(dir, 'index.html')} (${req.length} requirements, ${openQ} open questions, ${tasks.length} tasks, ${cases.length} cases)`);
+console.log(`plan: ${join(dir, 'index.html')} (${req.length} requirements, ${blocking.length} blocking gaps, ${openQ - blocking.length} other open, ${gaps.length - openQ} answered, ${tasks.length} tasks, ${cases.length} cases)${blocking.length ? '' : ' READY TO COOK'}`);

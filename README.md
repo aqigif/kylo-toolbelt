@@ -32,7 +32,7 @@ with `/plugin marketplace update kylo-toolbelt`. Remove one with
 
 | Skill | What it does |
 |---|---|
-| `mise-en-place` | Plan first: gathers requirements from chat, docs, tickets, issues, PRs and designs into a local HTML plan with tasks and test cases. |
+| `mise-en-place` | Plan first, in rounds: gathers requirements from chat, docs, tickets, issues, PRs and designs, pushes back, and gives a gap list with copy-ready questions for the product team. Local HTML plan with tasks and test cases. |
 | `copycat` | Build like the repo: reuse house components, follow the design system and sibling screens, spend few tokens. Pairs with ponytail. |
 | `triple-take` | Trying out the software factory model: ticket or PR to screen recordings on iOS, Android and web, plus an evidence page. See `plugins/triple-take/skills/triple-take/reference.md`. |
 | `health-inspector` | Code review on Google's standard: does the change improve code health? Blockers apart from nits. |

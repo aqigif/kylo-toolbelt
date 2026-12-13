@@ -37,15 +37,33 @@ One requirement = one thing a user or system must see or do. For each:
 - `source`: where it came from (link, or "screenshot 2"). Every requirement
   has one.
 - `status`: `confirmed` (stated by the owner), `assumed` (your reading;
-  needs a yes), or `question` (sources disagree or are silent).
+  needs a yes), or `question` (sources disagree or are silent; add a gap).
 - `platforms`: ios, android, web (which ones it applies to).
 
 Look hard for what sources usually leave out: empty, loading and error states,
 long text, small screens, signed-out users, old app versions, time zones and
 date boundaries, permissions, and what happens to existing data.
 
-When two sources disagree, record both and make it a `question`. The newest
+When two sources disagree, record both and make it a gap. The newest
 message from the decision owner usually wins; say so.
+
+## 2b. Push back
+
+Do not only collect. Challenge the ask, the way a senior engineer would in a
+planning meeting. Each push back is a gap with `kind: "pushback"`:
+
+- **Simpler way:** the same user outcome with less work (an existing screen,
+  component or setting). Say what it saves.
+- **Cost vs value:** a requirement that is expensive (backend change, new
+  data, migration, every platform) for a small gain.
+- **Conflict:** two requirements, or a requirement and the current product
+  behaviour, that cannot both be true.
+- **Scope creep:** something that looks like a second task. Suggest splitting.
+- **Risk:** money, auth, data rules, date boundaries, existing users' data.
+- **Untestable:** a requirement with no observable outcome ("feels faster").
+  Ask for a number or a visible result.
+
+Be direct and give a recommendation; the user decides.
 
 ## 3. Break down
 
@@ -57,7 +75,40 @@ message from the decision owner usually wins; say so.
   should be seen at the end) and `platforms`. These become Maestro flow
   `name:` and `# expect:` lines.
 - `outOfScope`: what this task will not do, so nobody assumes it.
-- `questions`: everything still open, with who can answer it.
+- `gaps`: everything still open (see below).
+
+## Gaps: the list to take to the product team
+
+Every unknown, conflict, assumption and push back is one gap:
+
+- `id`, `kind`: `question` (nobody said), `conflict` (sources disagree),
+  `assumption` (your reading, needs a yes) or `pushback`.
+- `text`: always a question, in one plain sentence a product person can
+  answer (an assumption becomes "Is it OK that ...?").
+- `why`: what goes wrong or what we would build differently, per answer.
+- `options`: the likely answers, with the one you recommend first.
+- `ask`: who can answer (role: product, design, backend, QA, the user).
+- `blocks`: the task or case ids that cannot start without it.
+- `status`: `open` or `answered`; when answered, `answer` and `answeredBy`
+  (with a link or "said in chat on 2026-12-14").
+
+The page groups open gaps by who to ask and gives a **copy-ready message** per
+group, written with `say-it-plain` rules, so the user can paste it into chat.
+
+## Rounds: cook until it is ready
+
+Planning takes several rounds, often over days. That is expected.
+
+1. Round 1: gather, extract, push back, render. Hand the user the gap list.
+2. The user explores, answers, or brings back answers from the product team
+   (pasted text, a thread link, a screenshot).
+3. Next round: read the new input, mark gaps `answered` with their source,
+   update requirements, add any new gaps the answers open, and re-render.
+   Add one line to `rounds`: date, what came in, what changed.
+4. Repeat until no gap with a non-empty `blocks` is open.
+
+Keep the same plan folder across rounds; never start over. A gap whose
+answer is "not now" becomes an `outOfScope` line.
 
 ## 4. Render and open
 
@@ -73,13 +124,15 @@ to the project repo.
 
 ## 5. Hand off
 
-Report in a few lines: requirement counts by status, the open questions
-(these block building), and the plan path. Then:
+Report in a few lines: requirement counts by status, open gaps (blocking and
+not blocking), your top push backs, and the plan path. Then:
 
-- Questions open → ask the user (or draft the question for the owner with
-  `say-it-plain`). Do not start building.
-- All confirmed → hand `cases` to `triple-take`, `tasks` to the build (or a
-  workflow, one agent per independent task).
+- Blocking gaps open → stop. Give the user the gap list; do not start
+  building, and do not guess the answers to move on.
+- Only non-blocking gaps open → say which tasks can start now.
+- All blocking gaps answered → the plan is **ready to cook**: hand `cases` to
+  `triple-take`, `tasks` to the build (or a workflow, one agent per
+  independent task).
 
 ## plan.json
 
@@ -91,7 +144,13 @@ Report in a few lines: requirement counts by status, the open questions
   "requirements": [
     { "id": "R1", "text": "...", "source": "Chat thread", "status": "confirmed", "platforms": ["ios", "android", "web"] }
   ],
-  "questions": [{ "id": "Q1", "text": "...", "ask": "designer" }],
+  "gaps": [
+    { "id": "G1", "kind": "conflict", "text": "Does the carousel use the same 65% width as one card?",
+      "why": "Yes: one helper for both. No: two rules and two test cases.",
+      "options": ["Same rule (recommended)", "Carousel keeps its own width"],
+      "ask": "design", "blocks": ["T2", "C2"], "status": "open" }
+  ],
+  "rounds": [{ "date": "2026-12-14", "note": "Round 1: thread, issue, 2 screenshots. 5 gaps." }],
   "designs": [{ "image": "design/frame-1.png", "note": "360 px wide, one card" }],
   "tasks": [
     { "id": "T1", "title": "...", "size": "S", "risk": "low", "deps": [], "files": ["src/..."], "reuse": ["Card"] }

@@ -34,7 +34,7 @@ plugin skills. Check the list at the start of each run; new skills join here.
 
 | Station | Skills |
 |---|---|
-| 1 Intake, 2 Triage | `mise-en-place`: the plan (requirements, questions, tasks, cases). Do not build while it has open questions. |
+| 1 Intake, 2 Triage | `mise-en-place`: the plan, in rounds over as many days as it needs (requirements, push backs, gap list, tasks, cases). Do not build while a blocking gap is open; start from the plan's `cases` and `tasks` once it says ready to cook. |
 | 3 Build | `copycat` (house components, design system, token budget) and [ponytail](https://github.com/DietrichGebert/ponytail) (restraint) |
 | 4 Checks | `pr-precheck` (required where the repo has it), `code-review`, `security-review` when auth, rules or payments change, `simplify` before the PR |
 | 4 Review | `health-inspector`: run after `pr-precheck`, put findings in the notes |
